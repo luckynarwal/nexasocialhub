@@ -214,7 +214,7 @@ async function startPayment(amount, packageName) {
     key: keyId,
     amount: order.amount,
     currency: order.currency,
-    order_id: order.id,
+    order_id: order.order_id,
     name: 'NexaSocial',
     description: packageName + ' — NexaSocial',
     image: 'https://site-testing-nexa.pages.dev/',
