@@ -113,8 +113,8 @@ Service Desired: ${service}
 
 Please confirm payment and start work.`;
 
-    // TODO: Replace payments@yourdomain.com with your actual receiving email
-    const mailtoLink = `mailto:payments@yourdomain.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    // Payment notification email - replace if needed
+    const mailtoLink = `mailto:nexasocialhubofficial@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     location.href = mailtoLink;
 
     cryptoNotifyForm.style.display = 'none';
