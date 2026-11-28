@@ -29,6 +29,7 @@ ul { list-style: none; }
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   z-index: 1000;
+  position: relative;
 }
 .nav-container {
   max-width: 1100px;
