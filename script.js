@@ -92,32 +92,47 @@ if (typeof window.copyAddress !== 'function') {
   };
 }
 
-// Crypto payment notification form -> mailto with details
+// Crypto payment notification form -> posts to Cloudflare Pages function
 const cryptoNotifyForm = document.getElementById('cryptoNotifyForm');
 const cryptoNotifySuccess = document.getElementById('cryptoNotifySuccess');
 
 if (cryptoNotifyForm) {
-  cryptoNotifyForm.addEventListener('submit', (e) => {
+  cryptoNotifyForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const submitBtn = cryptoNotifyForm.querySelector('button[type="submit"]');
+    if (submitBtn) {
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+    }
+
     const formData = new FormData(cryptoNotifyForm);
-    const txid = formData.get('txid');
-    const contact = formData.get('contact');
-    const service = formData.get('service');
+    const payload = {
+      txid: formData.get('txid'),
+      contact: formData.get('contact'),
+      service: formData.get('service'),
+    };
 
-    const subject = `Crypto Payment Notification - ${txid.slice(0, 12)}...`;
-    const body = `New crypto payment notification:
+    try {
+      const response = await fetch('/api/send-notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
 
-Transaction ID: ${txid}
-Contact: ${contact}
-Service Desired: ${service}
+      const data = await response.json();
 
-Please confirm payment and start work.`;
-
-    // Payment notification email - replace if needed
-    const mailtoLink = `mailto:nexasocialhubofficial@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    location.href = mailtoLink;
-
-    cryptoNotifyForm.style.display = 'none';
-    if (cryptoNotifySuccess) cryptoNotifySuccess.style.display = 'block';
+      if (response.ok) {
+        cryptoNotifyForm.style.display = 'none';
+        if (cryptoNotifySuccess) cryptoNotifySuccess.style.display = 'block';
+      } else {
+        throw new Error(data.error || 'Failed to send notification');
+      }
+    } catch (err) {
+      if (submitBtn) {
+        submitBtn.textContent = 'Try Again';
+        submitBtn.disabled = false;
+      }
+      alert(err.message || 'Something went wrong. Please email us directly instead.');
+    }
   });
 }
