@@ -80,6 +80,31 @@
 </ul>
 </div>
 
+<div class="note-box" style="margin-top: 30px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px;">
+<h3 style="margin-bottom: 16px;">Notify Us of Your Crypto Payment</h3>
+<p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px;">
+After sending crypto, share your transaction ID and contact so we can confirm your payment and start work.
+</p>
+<form id="cryptoNotifyForm" style="display: grid; gap: 14px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; color: var(--text);">
+<span>Transaction ID / Hash</span>
+<input type="text" name="txid" required placeholder="Paste the blockchain transaction ID" style="padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; color: var(--text);">
+<span>Your Contact (Email or Telegram @username)</span>
+<input type="text" name="contact" required placeholder="e.g. you@gmail.com or @username" style="padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; color: var(--text);">
+<span>What Service You Desire</span>
+<textarea name="service" rows="3" required placeholder="e.g. 5000 Instagram followers + content strategy" style="padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.95rem; resize: vertical;"></textarea>
+</label>
+<button type="submit" class="btn" style="width: fit-content; padding: 12px 28px;">Send Payment Details</button>
+</form>
+<div id="cryptoNotifySuccess" style="display: none; margin-top: 14px; padding: 12px; background: #e7f7ee; border: 1px solid #2ecc71; border-radius: 8px; color: #1e7e34; font-size: 0.95rem;">
+✅ Details sent. We'll confirm your payment and start work within 24 hours.
+</div>
+</div>
+
 <div class="note-box" style="margin-top: 25px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px;">
 <h3 style="margin-bottom: 10px;">Recommended for Privacy</h3>
 <p style="color: var(--text-muted); margin-bottom: 15px;">Use crypto if you want to keep your personal and banking details private. We only see the wallet address you send from — nothing else.</p>

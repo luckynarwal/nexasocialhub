@@ -91,3 +91,33 @@ if (typeof window.copyAddress !== 'function') {
     });
   };
 }
+
+// Crypto payment notification form -> mailto with details
+const cryptoNotifyForm = document.getElementById('cryptoNotifyForm');
+const cryptoNotifySuccess = document.getElementById('cryptoNotifySuccess');
+
+if (cryptoNotifyForm) {
+  cryptoNotifyForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(cryptoNotifyForm);
+    const txid = formData.get('txid');
+    const contact = formData.get('contact');
+    const service = formData.get('service');
+
+    const subject = `Crypto Payment Notification - ${txid.slice(0, 12)}...`;
+    const body = `New crypto payment notification:
+
+Transaction ID: ${txid}
+Contact: ${contact}
+Service Desired: ${service}
+
+Please confirm payment and start work.`;
+
+    // TODO: Replace payments@yourdomain.com with your actual receiving email
+    const mailtoLink = `mailto:payments@yourdomain.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    location.href = mailtoLink;
+
+    cryptoNotifyForm.style.display = 'none';
+    if (cryptoNotifySuccess) cryptoNotifySuccess.style.display = 'block';
+  });
+}
