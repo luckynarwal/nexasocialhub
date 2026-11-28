@@ -16,15 +16,15 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html" class="active">Packages</a></li>
-<li><a href="test.html">Test Service</a></li>
-<li><a href="crypto.html">Crypto Payments</a></li>
-<li><a href="testimonials.html">Results</a></li>
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="terms.html">Terms</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" class="active" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" data-i18n="navResults">Results</a></li>
+<li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -35,110 +35,112 @@
 <!-- Packages Page -->
 <section class="packages-page" style="padding: 60px 20px; max-width: 900px; margin: 0 auto;">
 <div class="section-header">
-<h1>Monthly Marketing Packages</h1>
-<p>Transparent pricing for social media marketing services.</p>
+<h1 data-i18n="packagesTitle">Monthly Marketing Packages</h1>
+<p data-i18n="packagesSubtitle">Transparent pricing for social media marketing services.</p>
 </div>
 
 <div class="pricing-grid">
 <div class="price-card">
-<h3>Starter</h3>
-<div class="price">₹2,999<span>/mo</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Best for new creators and small businesses.</p>
+<h3 data-i18n="pkgStarter">Starter</h3>
+<div class="price" data-price-inr="2999" data-price-suffix="/mo">₹2,999<span>/mo</span></div>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="pkgStarterShort">Best for new creators and small businesses.</p>
 <ul class="features">
-<li><i class="fas fa-check" style="color: var(--success);"></i> 1 platform focus</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Profile optimization</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Content calendar (8 posts/mo)</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Bi-weekly report</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Email support</li>
+<li data-i18n="featStarter1">1 platform focus</li>
+<li data-i18n="featStarter2">Profile optimization</li>
+<li data-i18n="featStarter3">Content calendar (8 posts/mo)</li>
+<li data-i18n="featStarter4">Bi-weekly report</li>
+<li data-i18n="featStarter5">Email support</li>
 </ul>
-<a href="contact.html?package=starter" class="btn btn-outline-full" style="width: 100%;">Choose Starter</a>
-<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(299900, 'Starter Package')">Pay ₹2,999 Now</button>
+<a href="contact.html?package=starter" class="btn btn-outline-full" style="width: 100%;" data-i18n="btnGetStarted">Get Started</a>
+<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(299900, 'Starter Package')" data-i18n-attr="data-i18n-btn:btnPayNow">Pay ₹2,999 Now</button>
 </div>
 
 <div class="price-card featured">
-<div class="badge">Most Popular</div>
-<h3>Growth</h3>
-<div class="price">₹7,999<span>/mo</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Best for established accounts ready to scale.</p>
+<div class="badge" data-i18n="badgePopular">Most Popular</div>
+<h3 data-i18n="pkgGrowth">Growth</h3>
+<div class="price" data-price-inr="7999" data-price-suffix="/mo">₹7,999<span>/mo</span></div>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="pkgGrowthShort">Best for established accounts ready to scale.</p>
 <ul class="features">
-<li><i class="fas fa-check" style="color: var(--success);"></i> 2 platforms focus</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Content calendar (16 posts/mo)</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Weekly progress report</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Dedicated campaign manager</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Paid ad setup guidance</li>
+<li data-i18n="featGrowth1">2 platforms focus</li>
+<li data-i18n="featGrowth2">Content calendar (16 posts/mo)</li>
+<li data-i18n="featGrowth3">Weekly progress report</li>
+<li data-i18n="featGrowth4">Dedicated campaign manager</li>
+<li data-i18n="featGrowth5">Paid ad setup guidance</li>
 </ul>
-<a href="contact.html?package=growth" class="btn btn-primary" style="width: 100%;">Choose Growth</a>
-<button class="btn btn-outline-full" style="width: 100%; margin-top: 10px;" onclick="startPayment(799900, 'Growth Package')">Pay ₹7,999 Now</button>
+<a href="contact.html?package=growth" class="btn btn-primary" style="width: 100%;" data-i18n="btnGetStarted">Choose Growth</a>
+<button class="btn btn-outline-full" style="width: 100%; margin-top: 10px;" onclick="startPayment(799900, 'Growth Package')" data-i18n-attr="data-i18n-btn:btnPayNow">Pay ₹7,999 Now</button>
 </div>
 
 <div class="price-card">
-<h3>Scale</h3>
-<div class="price">₹15,999<span>/mo</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Best for brands and multi-platform creators.</p>
+<h3 data-i18n="pkgScale">Scale</h3>
+<div class="price" data-price-inr="15999" data-price-suffix="/mo">₹15,999<span>/mo</span></div>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="pkgScaleShort">Best for brands and multi-platform creators.</p>
 <ul class="features">
-<li><i class="fas fa-check" style="color: var(--success);"></i> Up to 3 platforms</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Content calendar (30 posts/mo)</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Weekly report + strategy call</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Priority campaign manager</li>
-<li><i class="fas fa-check" style="color: var(--success);"></i> Community management</li>
+<li data-i18n="featScale1">Up to 3 platforms</li>
+<li data-i18n="featScale2">Content calendar (30 posts/mo)</li>
+<li data-i18n="featScale3">Weekly report + strategy call</li>
+<li data-i18n="featScale4">Priority campaign manager</li>
+<li data-i18n="featScale5">Community management</li>
 </ul>
-<a href="contact.html?package=scale" class="btn btn-outline-full" style="width: 100%;">Choose Scale</a>
-<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(1599900, 'Scale Package')">Pay ₹15,999 Now</button>
+<a href="contact.html?package=scale" class="btn btn-outline-full" style="width: 100%;" data-i18n="btnGetStarted">Choose Scale</a>
+<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(1599900, 'Scale Package')" data-i18n-attr="data-i18n-btn:btnPayNow">Pay ₹15,999 Now</button>
 </div>
 </div>
 
 <div class="add-ons" style="margin-top: 40px;">
-<h3>Add-On Services</h3>
+<h3 data-i18n="addOnsTitle">Add-On Services</h3>
 <div class="add-ons-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
 <div class="add-on-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
-<h4>Profile Audit + Strategy</h4>
-<div class="price">₹1,499<span>/one-time</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Full profile review with growth roadmap.</p>
-<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(149900, 'Profile Audit + Strategy')">Pay ₹1,499 Now</button>
+<h4 data-i18n="addonAudit">Profile Audit + Strategy</h4>
+<div class="price" data-price-inr="1499" data-price-suffix="/one-time">₹1,499<span>/one-time</span></div>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="addonAuditDesc">Full profile review with growth roadmap.</p>
+<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(149900, 'Profile Audit + Strategy')" data-i18n-attr="data-i18n-btn:btnPayNow">Pay ₹1,499 Now</button>
 </div>
 <div class="add-on-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
-<h4>Content Campaign</h4>
-<div class="price">₹3,999<span>/one-time</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Single campaign for content promotion.</p>
-<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(399900, 'Content Campaign')">Pay ₹3,999 Now</button>
+<h4 data-i18n="addonContent">Content Campaign</h4>
+<div class="price" data-price-inr="3999" data-price-suffix="/one-time">₹3,999<span>/one-time</span></div>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="addonContentDesc">Single campaign for content promotion.</p>
+<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(399900, 'Content Campaign')" data-i18n-attr="data-i18n-btn:btnPayNow">Pay ₹3,999 Now</button>
 </div>
 <div class="add-on-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
-<h4>Influencer Collaboration</h4>
-<div class="price">₹5,000<span>/one-time</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Micro-influencer partnership setup.</p>
-<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(500000, 'Influencer Collaboration')">Pay ₹5,000 Now</button>
+<h4 data-i18n="addonInfluencer">Influencer Collaboration</h4>
+<div class="price" data-price-inr="5000" data-price-suffix="/one-time">₹5,000<span>/one-time</span></div>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="addonInfluencerDesc">Micro-influencer partnership setup.</p>
+<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(500000, 'Influencer Collaboration')" data-i18n-attr="data-i18n-btn:btnPayNow">Pay ₹5,000 Now</button>
 </div>
 <div class="add-on-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;">
-<h4>Content Creation</h4>
-<div class="price">₹9,999<span>/month</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">10 reels/posts per month.</p>
-<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(999900, 'Content Creation')">Pay ₹9,999 Now</button>
+<h4 data-i18n="addonCreation">Content Creation</h4>
+<div class="price" data-price-inr="9999" data-price-suffix="/month">₹9,999<span>/month</span></div>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="addonCreationDesc">10 reels/posts per month.</p>
+<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(999900, 'Content Creation')" data-i18n-attr="data-i18n-btn:btnPayNow">Pay ₹9,999 Now</button>
 </div>
 </div>
 </div>
 
 <div class="note-box" style="margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px;">
-<h3 style="margin-bottom: 10px;">How Payment Works</h3>
+<h3 data-i18n="paymentTitle">How Payment Works</h3>
 <ul style="color: var(--text-muted); font-size: 0.95rem; margin-left: 20px;">
 <li>Or pay full monthly amount upfront for simplicity.</li>
 <li>We accept UPI, Razorpay, and cryptocurrency.</li>
 <li>All payments are processed through secure, verified channels.</li>
 </ul>
+<ul id="ns-payment-methods" style="color: var(--text-muted); font-size: 0.95rem; margin-left: 20px; margin-top: 10px;"></ul>
 </div>
 </section>
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Real social media growth for brands and creators.</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Real social media growth for brands and creators.</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;">Terms of Service</a>
-<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;">FAQ</a>
-<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerTerms">Terms of Service</a>
+<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navFaq">FAQ</a>
+<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navContact">Contact</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 <script src="payment.js"></script>
 </body>

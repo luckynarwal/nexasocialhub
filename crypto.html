@@ -14,15 +14,15 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html">Packages</a></li>
-<li><a href="test.html">Test Service</a></li>
-<li><a href="crypto.html" class="active">Crypto Payments</a></li>
-<li><a href="testimonials.html">Results</a></li>
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="terms.html">Terms</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" class="active" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" data-i18n="navResults">Results</a></li>
+<li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -33,96 +33,96 @@
 <!-- Crypto Payments Page -->
 <section class="crypto-page" style="padding: 60px 20px; max-width: 900px; margin: 0 auto;">
 <div class="section-header">
-<h1>Crypto Payments</h1>
-<p>Pay privately with cryptocurrency. No bank details shared.</p>
+<h1 data-i18n="cryptoTitle">Crypto Payments</h1>
+<p data-i18n="cryptoSubtitle">Pay privately with cryptocurrency. No bank details shared.</p>
 </div>
 
 <div class="crypto-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 30px;">
 <div class="crypto-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px 20px; text-align: center;">
 <img src="assets/crypto/btc.png" alt="Bitcoin" class="coin-icon">
-<h3>Bitcoin (BTC)</h3>
+<h3 data-i18n="cryptoBtc">Bitcoin (BTC)</h3>
 <div class="crypto-address" id="addr-btc" style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted); word-break: break-all; background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 10px; margin-bottom: 12px;">1HBi1VjpYBL3d7JNYTvhjLAh6nk3QTRQtd</div>
-<button class="btn btn-small" onclick="copyAddress('addr-btc')">Copy Address</button>
+<button class="btn btn-small" onclick="copyAddress('addr-btc')" data-i18n="btnCopyAddress">Copy Address</button>
 </div>
 
 <div class="crypto-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px 20px; text-align: center;">
 <img src="assets/crypto/eth.png" alt="Ethereum" class="coin-icon">
-<h3>Ethereum (ETH)</h3>
+<h3 data-i18n="cryptoEth">Ethereum (ETH)</h3>
 <div class="crypto-address" id="addr-eth" style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted); word-break: break-all; background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 10px; margin-bottom: 12px;">0x2897698277bd053a753561cb774840c603e28859</div>
-<button class="btn btn-small" onclick="copyAddress('addr-eth')">Copy Address</button>
+<button class="btn btn-small" onclick="copyAddress('addr-eth')" data-i18n="btnCopyAddress">Copy Address</button>
 </div>
 
 <div class="crypto-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px 20px; text-align: center;">
 <img src="assets/crypto/usdt-erc20.png" alt="USDT ERC20" class="coin-icon">
-<h3>USDT (ERC20)</h3>
+<h3 data-i18n="cryptoUsdtErc20">USDT (ERC20)</h3>
 <div class="crypto-address" id="addr-usdt-erc20" style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted); word-break: break-all; background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 10px; margin-bottom: 12px;">0x2897698277bd053a753561cb774840c603e28859</div>
-<button class="btn btn-small" onclick="copyAddress('addr-usdt-erc20')">Copy Address</button>
+<button class="btn btn-small" onclick="copyAddress('addr-usdt-erc20')" data-i18n="btnCopyAddress">Copy Address</button>
 </div>
 
 <div class="crypto-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px 20px; text-align: center;">
 <img src="assets/crypto/usdt-trx.png" alt="USDT TRX" class="coin-icon">
-<h3>USDT (TRX / TRC20)</h3>
+<h3 data-i18n="cryptoUsdtTrx">USDT (TRX / TRC20)</h3>
 <div class="crypto-address" id="addr-usdt-trx" style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted); word-break: break-all; background: var(--bg); border: 1px dashed var(--border); border-radius: 8px; padding: 10px; margin-bottom: 12px;">TRiHugSc2V78ATv8wTJ3bvnkfZNTtivEXw</div>
-<button class="btn btn-small" onclick="copyAddress('addr-usdt-trx')">Copy Address</button>
+<button class="btn btn-small" onclick="copyAddress('addr-usdt-trx')" data-i18n="btnCopyAddress">Copy Address</button>
 </div>
 
 
 </div>
 
 <div class="note-box" style="margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px;">
-<h3 style="margin-bottom: 10px;">How Crypto Payment Works</h3>
+<h3 data-i18n="cryptoHowWorksTitle">How Crypto Payment Works</h3>
 <ul style="color: var(--text-muted); font-size: 0.95rem; margin-left: 20px;">
-<li>Copy the wallet address for your chosen coin.</li>
-<li>Send the exact amount from your wallet (Binance, HTX, or personal wallet).</li>
-<li>Crypto payments are final and cannot be refunded.</li>
-<li>No personal or banking details are shared.</li>
-<li>Once payment is confirmed, we start work within 24 hours.</li>
+<li data-i18n="cryptoStep1">Copy the wallet address for your chosen coin.</li>
+<li data-i18n="cryptoStep2">Send the exact amount from your wallet (Binance, HTX, or personal wallet).</li>
+<li data-i18n="cryptoStep3">Crypto payments are final and cannot be refunded.</li>
+<li data-i18n="cryptoStep4">No personal or banking details are shared.</li>
+<li data-i18n="cryptoStep5">Once payment is confirmed, we start work within 24 hours.</li>
 </ul>
 </div>
 
 <div class="note-box" style="margin-top: 30px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px;">
-<h3 style="margin-bottom: 16px;">Notify Us of Your Crypto Payment</h3>
-<p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px;">
+<h3 data-i18n="cryptoNotifyTitle">Notify Us of Your Crypto Payment</h3>
+<p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px;" data-i18n="cryptoNotifyDesc">
 After sending crypto, share your transaction ID and contact so we can confirm your payment and start work.
 </p>
 <form id="cryptoNotifyForm" style="display: grid; gap: 14px;">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; color: var(--text);">
-<span>Transaction ID / Hash</span>
+<span data-i18n="cryptoLabelTxid">Transaction ID / Hash</span>
 <input type="text" name="txid" required placeholder="Paste the blockchain transaction ID" style="padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; color: var(--text);">
-<span>Your Contact (Email or Telegram @username)</span>
+<span data-i18n="cryptoLabelContact">Your Contact (Email or Telegram @username)</span>
 <input type="text" name="contact" required placeholder="e.g. you@gmail.com or @username" style="padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.95rem;">
 </label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 0.95rem; color: var(--text);">
-<span>What Service You Desire</span>
+<span data-i18n="cryptoLabelService">What Service You Desire</span>
 <textarea name="service" rows="3" required placeholder="e.g. 5000 Instagram followers + content strategy" style="padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.95rem; resize: vertical;"></textarea>
 </label>
-<button type="submit" class="btn" style="width: fit-content; padding: 12px 28px;">Send Payment Details</button>
+<button type="submit" class="btn" style="width: fit-content; padding: 12px 28px;" data-i18n="btnSendPayment">Send Payment Details</button>
 </form>
-<div id="cryptoNotifySuccess" style="display: none; margin-top: 14px; padding: 12px; background: #e7f7ee; border: 1px solid #2ecc71; border-radius: 8px; color: #1e7e34; font-size: 0.95rem;">
-✅ Details sent. We'll confirm your payment and start work within 24 hours.
+<div id="cryptoNotifySuccess" style="display: none; margin-top: 14px; padding: 12px; background: #e7f7ee; border: 1px solid #2ecc71; border-radius: 8px; color: #1e7e34; font-size: 0.95rem;" data-i18n="cryptoSent">✅ Details sent. We'll confirm your payment and start work within 24 hours.</div>
 </div>
 </div>
 
 <div class="note-box" style="margin-top: 25px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px;">
-<h3 style="margin-bottom: 10px;">Recommended for Privacy</h3>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Use crypto if you want to keep your personal and banking details private. We only see the wallet address you send from — nothing else.</p>
+<h3 data-i18n="cryptoPrivacyTitle">Recommended for Privacy</h3>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="cryptoPrivacyDesc">Use crypto if you want to keep your personal and banking details private. We only see the wallet address you send from — nothing else.</p>
 </div>
 </section>
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Real social media growth for brands and creators.</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Real social media growth for brands and creators.</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;">Terms of Service</a>
-<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;">FAQ</a>
-<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerTerms">Terms of Service</a>
+<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navFaq">FAQ</a>
+<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navContact">Contact</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

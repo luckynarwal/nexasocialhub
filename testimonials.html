@@ -14,15 +14,15 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html">Packages</a></li>
-<li><a href="test.html">Test Service</a></li>
-<li><a href="crypto.html">Crypto Payments</a></li>
-<li><a href="testimonials.html" class="active">Results</a></li>
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="terms.html">Terms</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" class="active" data-i18n="navResults">Results</a></li>
+<li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -33,8 +33,8 @@
 <!-- Testimonials Page -->
 <section class="testimonials-page" style="padding: 60px 20px; max-width: 1000px; margin: 0 auto;">
 <div class="section-header">
-<h1>Client Results</h1>
-<p>Real results from real clients. Engagement and reach metrics from completed campaigns.</p>
+<h1 data-i18n="testimonialsTitle">Client Results</h1>
+<p data-i18n="testimonialsSubtitle">Real results from real clients. Engagement and reach metrics from completed campaigns.</p>
 </div>
 
 <div class="testimonials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 30px;">
@@ -82,25 +82,26 @@
 </div>
 
 <div class="cta-box" style="margin-top: 40px; background: var(--accent); border-radius: 16px; padding: 40px 30px; text-align: center;">
-<h2 style="color: white; margin-bottom: 15px;">Ready to see your results?</h2>
-<p style="color: rgba(255,255,255,0.9); margin-bottom: 25px;">Start with a test service or choose a monthly package.</p>
-<a href="test.html" class="btn btn-outline-full" style="width: auto; color: white; border-color: white; margin-right: 10px;">Book Test (₹1)</a>
-<a href="contact.html" class="btn btn-primary" style="width: auto;">Contact Us</a>
+<h2 data-i18n="ctaTitle">Ready to see your results?</h2>
+<p style="color: rgba(255,255,255,0.9); margin-bottom: 25px;" data-i18n="ctaSubtitle">Start with a test service or choose a monthly package.</p>
+<a href="test.html" class="btn btn-outline-full" style="width: auto; color: white; border-color: white; margin-right: 10px;" data-i18n="testServices">Book Test (₹1)</a>
+<a href="contact.html" class="btn btn-primary" style="width: auto;" data-i18n="navContact">Contact Us</a>
 </div>
 </section>
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Real social media growth for brands and creators.</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Real social media growth for brands and creators.</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;">Terms of Service</a>
-<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;">FAQ</a>
-<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerTerms">Terms of Service</a>
+<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navFaq">FAQ</a>
+<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navContact">Contact</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

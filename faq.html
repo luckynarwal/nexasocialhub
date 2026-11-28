@@ -14,15 +14,15 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html">Packages</a></li>
-<li><a href="test.html">Test Service</a></li>
-<li><a href="crypto.html">Crypto Payments</a></li>
-<li><a href="testimonials.html">Results</a></li>
-<li><a href="faq.html" class="active">FAQ</a></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="terms.html">Terms</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" data-i18n="navResults">Results</a></li>
+<li><a href="faq.html" class="active" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -33,14 +33,14 @@
 <!-- FAQ Page -->
 <section class="faq-page" style="padding: 60px 20px; max-width: 800px; margin: 0 auto;">
 <div class="section-header">
-<h1>Frequently Asked Questions</h1>
-<p>Everything you need to know before working with us.</p>
+<h1 data-i18n="faqTitle">Frequently Asked Questions</h1>
+<p data-i18n="faqSubtitle">Everything you need to know before working with us.</p>
 </div>
 
 <div class="faq-list" style="margin-top: 30px;">
 <div class="faq-item" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 15px; overflow: hidden;">
 <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
-<h4 style="margin: 0; font-size: 1rem;">Do you sell fake followers or bots?</h4>
+<h4 style="margin: 0; font-size: 1rem;" data-i18n="faqQ1">Do you sell fake followers or bots?</h4>
 <i class="fas fa-chevron-down" style="color: var(--text-muted);"></i>
 </div>
 <div class="faq-answer" style="display: none; padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem;">
@@ -50,7 +50,7 @@
 
 <div class="faq-item" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 15px; overflow: hidden;">
 <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
-<h4 style="margin: 0; font-size: 1rem;">Do you need my account password?</h4>
+<h4 style="margin: 0; font-size: 1rem;" data-i18n="faqQ2">Do you need my account password?</h4>
 <i class="fas fa-chevron-down" style="color: var(--text-muted);"></i>
 </div>
 <div class="faq-answer" style="display: none; padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem;">
@@ -60,7 +60,7 @@
 
 <div class="faq-item" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 15px; overflow: hidden;">
 <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
-<h4 style="margin: 0; font-size: 1rem;">How long until I see results?</h4>
+<h4 style="margin: 0; font-size: 1rem;" data-i18n="faqQ3">How long until I see results?</h4>
 <i class="fas fa-chevron-down" style="color: var(--text-muted);"></i>
 </div>
 <div class="faq-answer" style="display: none; padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem;">
@@ -70,7 +70,7 @@
 
 <div class="faq-item" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 15px; overflow: hidden;">
 <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
-<h4 style="margin: 0; font-size: 1rem;">Can I get a refund?</h4>
+<h4 style="margin: 0; font-size: 1rem;" data-i18n="faqQ4">Can I get a refund?</h4>
 <i class="fas fa-chevron-down" style="color: var(--text-muted);"></i>
 </div>
 <div class="faq-answer" style="display: none; padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem;">
@@ -80,7 +80,7 @@
 
 <div class="faq-item" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 15px; overflow: hidden;">
 <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
-<h4 style="margin: 0; font-size: 1rem;">Which platforms do you support?</h4>
+<h4 style="margin: 0; font-size: 1rem;" data-i18n="faqQ5">Which platforms do you support?</h4>
 <i class="fas fa-chevron-down" style="color: var(--text-muted);"></i>
 </div>
 <div class="faq-answer" style="display: none; padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem;">
@@ -90,7 +90,7 @@
 
 <div class="faq-item" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 15px; overflow: hidden;">
 <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
-<h4 style="margin: 0; font-size: 1rem;">How do I pay?</h4>
+<h4 style="margin: 0; font-size: 1rem;" data-i18n="faqQ6">How do I pay?</h4>
 <i class="fas fa-chevron-down" style="color: var(--text-muted);"></i>
 </div>
 <div class="faq-answer" style="display: none; padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem;">
@@ -100,7 +100,7 @@
 
 <div class="faq-item" style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 15px; overflow: hidden;">
 <div class="faq-question" style="padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="toggleFaq(this)">
-<h4 style="margin: 0; font-size: 1rem;">Do you guarantee follower counts?</h4>
+<h4 style="margin: 0; font-size: 1rem;" data-i18n="faqQ7">Do you guarantee follower counts?</h4>
 <i class="fas fa-chevron-down" style="color: var(--text-muted);"></i>
 </div>
 <div class="faq-answer" style="display: none; padding: 0 20px 20px; color: var(--text-muted); font-size: 0.95rem;">
@@ -118,15 +118,16 @@
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Real social media growth for brands and creators.</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Real social media growth for brands and creators.</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;">Terms of Service</a>
-<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerTerms">Terms of Service</a>
+<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navContact">Contact</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 <script>
 function toggleFaq(element) {

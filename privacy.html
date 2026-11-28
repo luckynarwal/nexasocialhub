@@ -14,16 +14,16 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html">Packages</a></li>
-<li><a href="test.html">Trial Service</a></li>
-<li><a href="crypto.html">Crypto Payments</a></li>
-<li><a href="testimonials.html">Client Results</a></li>
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="terms.html">Terms of Service</a></li>
-<li><a href="privacy.html" class="active">Privacy Policy</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" data-i18n="navResults">Client Results</a></li>
+<li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" data-i18n="navTerms">Terms of Service</a></li>
+<li><a href="privacy.html" class="active" data-i18n="footerPrivacy">Privacy Policy</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -34,14 +34,14 @@
 <!-- Privacy Policy Page -->
 <section class="privacy-page" style="padding: 60px 20px; max-width: 900px; margin: 0 auto;">
 <div class="section-header">
-<h1>Privacy Policy</h1>
-<p>Last updated: November 2026. Your privacy is important to us.</p>
+<h1 data-i18n="privacyTitle">Privacy Policy</h1>
+<p data-i18n="privacySubtitle">Last updated: November 2026. Your privacy is important to us.</p>
 </div>
 
 <div class="terms-content" style="margin-top: 30px; line-height: 1.8; color: var(--text-muted); font-size: 0.95rem;">
 
-<h2>1. Information We Collect</h2>
-<p>We collect information you provide directly to us through our contact form, including your name, email address, WhatsApp number, and any message details. We do not collect sensitive personal data.</p>
+<h2 data-i18n="privacy1">1. Information We Collect</h2>
+<p data-i18n="privacy1Desc">We collect information you provide directly to us through our contact form, including your name, email address, WhatsApp number, and any message details. We do not collect sensitive personal data.</p>
 
 <h2>2. How We Use Your Information</h2>
 <p>We use your information to:</p>
@@ -76,25 +76,26 @@
 <h2>8. Changes to This Privacy Policy</h2>
 <p>We may update this Privacy Policy from time to time. Continued use of our services after changes are posted constitutes acceptance of the new Policy.</p>
 
-<h2>9. Contact Us</h2>
-<p>If you have questions about this Privacy Policy, contact us through the contact form on our website.</p>
+<h2 data-i18n="privacy9">9. Contact Us</h2>
+<p data-i18n="privacy9Desc">If you have questions about this Privacy Policy, contact us through the contact form on our website.</p>
 
 </div>
 </section>
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Social Media Marketing Agency — India</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Social Media Marketing Agency</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;">Terms of Service</a>
-<a href="privacy.html" style="color: var(--text-muted); margin: 0 10px;">Privacy Policy</a>
-<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;">FAQ</a>
-<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerTerms">Terms of Service</a>
+<a href="privacy.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerPrivacy">Privacy Policy</a>
+<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navFaq">FAQ</a>
+<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navContact">Contact</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

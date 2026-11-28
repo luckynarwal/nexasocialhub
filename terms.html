@@ -14,15 +14,15 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html">Packages</a></li>
-<li><a href="test.html">Test Service</a></li>
-<li><a href="crypto.html">Crypto Payments</a></li>
-<li><a href="testimonials.html">Results</a></li>
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="terms.html" class="active">Terms</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" data-i18n="navResults">Results</a></li>
+<li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" class="active" data-i18n="navTerms">Terms</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -33,21 +33,21 @@
 <!-- Terms Page -->
 <section class="terms-page" style="padding: 60px 20px; max-width: 900px; margin: 0 auto;">
 <div class="section-header">
-<h1>Terms of Service</h1>
-<p>Last updated: November 2026. Please read carefully before using our services.</p>
+<h1 data-i18n="termsTitle">Terms of Service</h1>
+<p data-i18n="termsSubtitle">Last updated: November 2026. Please read carefully before using our services.</p>
 
-<h2>1. Acceptance of Terms</h2>
-<p>By contacting us, placing an order, or making a payment, you agree to these Terms of Service. If you do not agree, do not use our services.</p>
+<h2 data-i18n="terms1">1. Acceptance of Terms</h2>
+<p data-i18n="terms1Desc">By contacting us, placing an order, or making a payment, you agree to these Terms of Service. If you do not agree, do not use our services.</p>
 
-<h2>2. Services Provided</h2>
-<p>NexaSocial is a social media marketing agency providing content strategy, community management, organic reach campaigns, and paid advertising guidance across platforms including Instagram, TikTok, YouTube, Facebook, X (Twitter), Telegram, WhatsApp, and LinkedIn.</p>
-<p><strong>We do not sell fake followers, bots, or automated engagement.</strong> All growth is achieved through legitimate marketing methods. We do not guarantee specific follower counts, views, or engagement numbers, as platform algorithms are outside our control.</p>
+<h2 data-i18n="terms2">2. Services Provided</h2>
+<p data-i18n="terms2Desc">NexaSocial is a social media marketing agency providing content strategy, community management, organic reach campaigns, and paid advertising guidance across platforms including Instagram, TikTok, YouTube, Facebook, X (Twitter), Telegram, WhatsApp, and LinkedIn.</p>
+<p><strong data-i18n="terms2NoBots">We do not sell fake followers, bots, or automated engagement.</strong> All growth is achieved through legitimate marketing methods. We do not guarantee specific follower counts, views, or engagement numbers, as platform algorithms are outside our control.</p>
 
 <h2>3. No Account Access Required</h2>
 <p>We never ask for your account password or login credentials. You retain full ownership and control of your social media accounts at all times. Any sharing of account access is at your own risk.</p>
 
-<h2>4. Pricing and Payment</h2>
-<p>Prices are listed in Indian Rupees (₹) unless otherwise converted. Payment methods include UPI, Razorpay, and cryptocurrency.</p>
+<h2 data-i18n="terms4">4. Pricing and Payment</h2>
+<p data-i18n="terms4Desc">Prices are listed in your selected currency unless otherwise converted. Payment methods include UPI, Razorpay, and cryptocurrency.</p>
 <p><strong>Payment terms:</strong> Full payment upfront required before work begins. All payments are processed through secure, verified payment gateways.</p>
 <p>Prices may change at any time with notice. Existing clients keep their agreed rate for the duration of their active package.</p>
 <h3>Refund Policy</h3>
@@ -77,10 +77,10 @@
 <h2>8. Crypto Payments</h2>
 <p>Cryptocurrency payments are irreversible. Once sent, they cannot be cancelled, reversed, or refunded. You are responsible for sending funds to the correct wallet address. NexaSocial is not responsible for funds sent to incorrect addresses or lost due to user error.</p>
 
-<h2>9. Jurisdiction and Governing Law</h2>
-<p>These Terms are governed by the laws of India. Any disputes arising from these Terms or our services shall be subject to the exclusive jurisdiction of the courts in [Your City], India. Clients from Russia, the European Union, the United States, and other jurisdictions acknowledge that Indian law governs this agreement.</p>
-<h3>Business Details</h3>
-<p>NexaSocial — Social Media Marketing Agency<br>India<br>Contact: Contact form on website</p>
+<h2 data-i18n="terms9">9. Jurisdiction and Governing Law</h2>
+<p data-i18n="terms9Desc">These Terms are governed by the laws of the jurisdiction where NexaSocial is registered. Any disputes arising from these Terms or our services shall be subject to the exclusive jurisdiction of the courts in [Your City]. Clients from Russia, the European Union, the United States, and other jurisdictions acknowledge the governing law stated in this agreement.</p>
+<h3 data-i18n="termsBusiness">Business Details</h3>
+<p data-i18n="termsBusinessDesc">NexaSocial — Social Media Marketing Agency<br>Contact: Contact form on website</p>
 
 <h2>10. Termination</h2>
 <p>We may terminate or suspend services at any time without notice for violations of these Terms, non-payment, or requests that violate platform policies or applicable law. Fees paid for terminated services are non-refundable.</p>
@@ -104,15 +104,16 @@
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Real social media growth for brands and creators.</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Real social media growth for brands and creators.</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;">FAQ</a>
-<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navFaq">FAQ</a>
+<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navContact">Contact</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

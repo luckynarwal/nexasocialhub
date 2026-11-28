@@ -14,15 +14,15 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html">Packages</a></li>
-<li><a href="test.html">Test Service</a></li>
-<li><a href="crypto.html">Crypto Payments</a></li>
-<li><a href="testimonials.html">Results</a></li>
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="contact.html" class="active">Contact</a></li>
-<li><a href="terms.html">Terms</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" data-i18n="navResults">Results</a></li>
+<li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html" class="active" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -33,22 +33,22 @@
 <!-- Contact Page -->
 <section class="contact-page" style="padding: 60px 20px; max-width: 800px; margin: 0 auto;">
 <div class="section-header">
-<h1>Get in Touch</h1>
-<p>Send us your details and we'll reply within 24 hours.</p>
+<h1 data-i18n="contactTitle">Get in Touch</h1>
+<p data-i18n="contactSubtitle">Send us your details and we'll reply within 24 hours.</p>
 </div>
 
 <div class="contact-wrapper" style="margin-top: 30px;">
 <form name="contact-form" netlify class="contact-form" id="contactForm" style="background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 35px 30px;">
 <div class="form-group">
-<label>Your Name or Brand</label>
+<label data-i18n="labelName">Your Name or Brand</label>
 <input type="text" name="name" required placeholder="e.g. @yourhandle or Business Name">
 </div>
 <div class="form-group">
-<label>Email Address</label>
+<label data-i18n="labelEmail">Email Address</label>
 <input type="email" name="email" required placeholder="you@example.com">
 </div>
 <div class="form-group">
-<label>Platform(s)</label>
+<label data-i18n="labelPlatform">Platform(s)</label>
 <select name="platform" required>
 <option value="">Select platform</option>
 <option value="instagram">Instagram</option>
@@ -63,7 +63,7 @@
 </select>
 </div>
 <div class="form-group">
-<label>Package Interest</label>
+<label data-i18n="labelPackage">Package Interest</label>
 <select name="package">
 <option value="starter">Starter (₹2,999/mo)</option>
 <option value="growth">Growth (₹7,999/mo)</option>
@@ -73,10 +73,10 @@
 </select>
 </div>
 <div class="form-group">
-<label>Message / Goals</label>
+<label data-i18n="labelMessage">Message / Goals</label>
 <textarea name="message" rows="5" required placeholder="Tell us about your goals, current follower count, and what you want to achieve."></textarea>
 </div>
-<button type="submit" class="btn btn-primary btn-block" id="submitBtn">Send Message</button>
+<button type="submit" class="btn btn-primary btn-block" id="submitBtn" data-i18n="btnSendMessage">Send Message</button>
 </form>
 <div id="formSuccess" class="form-success" style="display:none;">
 <p>✓ Message sent! We'll get back to you within 24 hours.</p>
@@ -86,26 +86,26 @@
 <div class="contact-info" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
 <div class="contact-box" style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px; text-align: center;">
 <div class="contact-icon" style="font-size: 2rem; margin-bottom: 15px;">📧</div>
-<h3>Email</h3>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Best for detailed inquiries and proposals.</p>
+<h3 data-i18n="boxEmail">Email</h3>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="boxEmailDesc">Best for detailed inquiries and proposals.</p>
 </div>
 <div class="contact-box" style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px; text-align: center;">
 <div class="contact-icon" style="font-size: 2rem; margin-bottom: 15px;">💬</div>
-<h3>Contact Form</h3>
-<p style="color: var(--text-muted);">Use the form above</p>
-<p style="color: var(--text-muted); font-size: 0.9rem;">We reply within 24 hours. No personal phone number shared.</p>
+<h3 data-i18n="boxForm">Contact Form</h3>
+<p style="color: var(--text-muted);" data-i18n="boxFormDesc">Use the form above</p>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="boxFormReply">We reply within 24 hours. No personal phone number shared.</p>
 </div>
 <div class="contact-box" style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px; text-align: center;">
 <div class="contact-icon" style="font-size: 2rem; margin-bottom: 15px;">🏢</div>
-<h3>Business Address</h3>
-<p style="color: var(--text-muted);">NexaSocial — Social Media Marketing Agency</p>
-<p style="color: var(--text-muted); font-size: 0.9rem;">India</p>
+<h3 data-i18n="boxAddress">Business Address</h3>
+<p style="color: var(--text-muted);" data-i18n="boxAddressDesc">NexaSocial — Social Media Marketing Agency</p>
+
 </div>
 <div class="contact-box" style="background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 25px; text-align: center;">
 <div class="contact-icon" style="font-size: 2rem; margin-bottom: 15px;">🔐</div>
-<h3>Crypto Payments</h3>
-<p style="color: var(--text-muted);">See Crypto Payments page</p>
-<p style="color: var(--text-muted); font-size: 0.9rem;">BTC, ETH, USDT, BNB accepted.</p>
+<h3 data-i18n="boxCrypto">Crypto Payments</h3>
+<p style="color: var(--text-muted);" data-i18n="boxCryptoDesc">See Crypto Payments page</p>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="boxCryptoCoins">BTC, ETH, USDT, BNB accepted.</p>
 </div>
 </div>
 
@@ -113,15 +113,16 @@
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Real social media growth for brands and creators.</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Real social media growth for brands and creators.</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;">Terms of Service</a>
-<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;">FAQ</a>
+<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerTerms">Terms of Service</a>
+<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navFaq">FAQ</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

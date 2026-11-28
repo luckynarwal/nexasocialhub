@@ -15,15 +15,15 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html">Packages</a></li>
-<li><a href="test.html">Test Service</a></li>
-<li><a href="crypto.html">Crypto Payments</a></li>
-<li><a href="testimonials.html">Results</a></li>
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="contact.html?platform=telegram">Contact</a></li>
-<li><a href="terms.html">Terms</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" data-i18n="navResults">Results</a></li>
+<li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html?platform=telegram" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -36,14 +36,14 @@
 <div class="service-header">
 <div class="service-icon"><i class="fab fa-telegram"></i></div>
 <div>
-<h1>Telegram & WhatsApp Marketing</h1>
-<p>Channel management, broadcast list engagement, and community building.</p>
+<h1 data-i18n="svcTelegramTitle">Telegram & WhatsApp Marketing</h1>
+<p data-i18n="svcTelegramDesc">Channel management, broadcast list engagement, and community building.</p>
 </div>
 </div>
 
 <div class="service-details" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
 <div>
-<h3>What's Included</h3>
+<h3 data-i18n="svcIncWhatsIncluded">What's Included</h3>
 <ul class="feature-list">
 <li><i class="fas fa-check" style="color: var(--success);"></i> Telegram channel member growth</li>
 <li><i class="fas fa-check" style="color: var(--success);"></i> WhatsApp broadcast list growth</li>
@@ -54,30 +54,30 @@
 </ul>
 </div>
 <div>
-<h3>Pricing</h3>
+<h3 data-i18n="svcPricingTitle">Pricing</h3>
 <div class="price-card" style="text-align: left; padding: 25px;">
-<h4>Monthly Growth</h4>
+<h4 data-i18n="svcMonthlyTitle">Monthly Growth</h4>
 <div class="price">₹4,999<span>/mo</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Organic channel/group growth</p>
-<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(499900, 'Telegram Monthly Growth')">Pay ₹4,999 Now</button>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="svcMonthlyTelegramDesc">Organic channel/group growth</p>
+<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(499900, 'Telegram Monthly Growth')" data-i18n="svcMonthlyTelegramBtn">Pay ₹4,999 Now</button>
 </div>
 <div class="price-card" style="text-align: left; padding: 25px; margin-top: 15px;">
-<h4>Channel Boost</h4>
+<h4 data-i18n="svcBoostTitle">Channel Boost</h4>
 <div class="price">₹1,999<span>/one-time</span></div>
-<p style="color: var(--text-muted); font-size: 0.9rem;">Single campaign for channel promotion</p>
-<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(199900, 'Telegram Channel Boost')">Pay ₹1,999 Now</button>
+<p style="color: var(--text-muted); font-size: 0.9rem;" data-i18n="svcBoostTelegramDesc">Single campaign for channel promotion</p>
+<button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="startPayment(199900, 'Telegram Channel Boost')" data-i18n="svcBoostTelegramBtn">Pay ₹1,999 Now</button>
 </div>
 </div>
 </div>
 
 <div class="order-section" style="margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px;">
-<h3>Start Your Telegram & WhatsApp Growth</h3>
-<p style="color: var(--text-muted); margin-bottom: 20px;">Fill out the contact form below and we'll get back to you within 24 hours.</p>
-<a href="contact.html?platform=telegram" class="btn btn-primary btn-block">Contact Us About Telegram</a>
+<h3 data-i18n="svcOrderTelegramTitle">Start Your Telegram & WhatsApp Growth</h3>
+<p style="color: var(--text-muted); margin-bottom: 20px;" data-i18n="svcOrderDesc">Fill out the contact form below and we'll get back to you within 24 hours.</p>
+<a href="contact.html?platform=telegram" class="btn btn-primary btn-block" data-i18n="svcOrderTelegramBtn">Contact Us About Telegram</a>
 </div>
 
 <div class="note-box" style="margin-top: 30px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px;">
-<h3 style="margin-bottom: 10px;">Important Notes</h3>
+<h3 data-i18n="svcCommitmentTitle">Important Notes</h3>
 <ul style="color: var(--text-muted); font-size: 0.95rem; margin-left: 20px;">
 <li>We do not sell fake members or bot accounts.</li>
 <li>Telegram and WhatsApp growth relies on organic promotion.</li>
@@ -89,16 +89,17 @@
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Real social media growth for brands and creators.</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Real social media growth for brands and creators.</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;">Terms of Service</a>
-<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;">FAQ</a>
-<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerTerms">Terms of Service</a>
+<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navFaq">FAQ</a>
+<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navContact">Contact</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 <script src="payment.js"></script>
 </body>

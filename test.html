@@ -16,15 +16,15 @@
 <div class="nav-container">
 <div class="nav-logo"><a href="index.html"><img src="assets/logo.png" alt="NexaSocial" class="logo-img"></a><a href="index.html"><span class="logo-text">NexaSocial</span></a></div>
 <ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="packages.html">Packages</a></li>
-<li><a href="test.html" class="active">Test Service</a></li>
-<li><a href="crypto.html">Crypto Payments</a></li>
-<li><a href="testimonials.html">Results</a></li>
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="contact.html">Contact</a></li>
-<li><a href="terms.html">Terms</a></li>
+<li><a href="index.html" data-i18n="navHome">Home</a></li>
+<li><a href="services.html" data-i18n="navServices">Services</a></li>
+<li><a href="packages.html" data-i18n="navPackages">Packages</a></li>
+<li><a href="test.html" class="active" data-i18n="navTest">Test Service</a></li>
+<li><a href="crypto.html" data-i18n="navCrypto">Crypto Payments</a></li>
+<li><a href="testimonials.html" data-i18n="navResults">Results</a></li>
+<li><a href="faq.html" data-i18n="navFaq">FAQ</a></li>
+<li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+<li><a href="terms.html" data-i18n="navTerms">Terms</a></li>
 </ul>
 <div class="nav-toggle" id="navToggle">
 <span></span><span></span><span></span>
@@ -35,35 +35,35 @@
 <!-- Test Service Page -->
 <section class="test-page" style="padding: 60px 20px; max-width: 800px; margin: 0 auto;">
 <div class="section-header">
-<h1>Trial Service — See Real Results Before Committing</h1>
-<p>Small trial package to verify real marketing results on one post or story.</p>
+<h1 data-i18n="testTitle">Trial Service — See Real Results Before Committing</h1>
+<p data-i18n="testSubtitle">Small trial package to verify real marketing results on one post or story.</p>
 </div>
 
 <div class="test-card" style="background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 35px 30px; margin-top: 30px;">
 <div class="test-header" style="display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin-bottom: 25px;">
-<h3>Trial Price</h3>
+<h3 data-i18n="testPriceTitle">Trial Price</h3>
 <div class="test-price">₹1<span>/one-time</span></div>
 </div>
 
-<p style="color: var(--text-muted); margin-bottom: 25px;">We optimize one post or story and track engagement results for 7 days.</p>
+<p style="color: var(--text-muted); margin-bottom: 25px;" data-i18n="testDesc">We optimize one post or story and track engagement results for 7 days.</p>
 
-<h4 style="margin-bottom: 15px;">How It Works</h4>
+<h4 style="margin-bottom: 15px;" data-i18n="testHowWorks">How It Works</h4>
 <div class="test-steps">
 <div class="test-step" style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px;">
 <span class="step-num" style="width: 24px; height: 24px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">1</span>
-<p style="margin: 0; color: var(--text-muted);">You send us your post or story link</p>
+<p style="margin: 0; color: var(--text-muted);" data-i18n="testStep1">You send us your post or story link</p>
 </div>
 <div class="test-step" style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px;">
 <span class="step-num" style="width: 24px; height: 24px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">2</span>
-<p style="margin: 0; color: var(--text-muted);">We suggest content and timing improvements</p>
+<p style="margin: 0; color: var(--text-muted);" data-i18n="testStep2">We suggest content and timing improvements</p>
 </div>
 <div class="test-step" style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 15px;">
 <span class="step-num" style="width: 24px; height: 24px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">3</span>
-<p style="margin: 0; color: var(--text-muted);">You publish the updated content</p>
+<p style="margin: 0; color: var(--text-muted);" data-i18n="testStep3">You publish the updated content</p>
 </div>
 <div class="test-step" style="display: flex; align-items: flex-start; gap: 12px;">
 <span class="step-num" style="width: 24px; height: 24px; background: var(--accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;">4</span>
-<p style="margin: 0; color: var(--text-muted);">We track engagement results for 7 days and send a report</p>
+<p style="margin: 0; color: var(--text-muted);" data-i18n="testStep4">We track engagement results for 7 days and send a report</p>
 </div>
 </div>
 
@@ -76,34 +76,35 @@
 </label>
 </div>
 
-<a href="contact.html?package=test" class="btn btn-outline-full btn-block" style="margin-bottom: 10px;">Contact About Trial Service</a>
-<button class="btn btn-primary btn-block" style="margin-top: 10px;" onclick="startPayment(100, 'Test Service')">Pay ₹1 Now</button>
+<a href="contact.html?package=test" class="btn btn-outline-full btn-block" style="margin-bottom: 10px;" data-i18n="btnContactTrial">Contact About Trial Service</a>
+<button class="btn btn-primary btn-block" style="margin-top: 10px;" onclick="startPayment(100, 'Test Service')" data-i18n="btnPayTest">Pay ₹1 Now</button>
 </div>
 
 <div class="note-box" style="margin-top: 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 25px;">
-<h3 style="margin-bottom: 10px;">What You Get</h3>
+<h3 data-i18n="testWhatTitle" style="margin-bottom: 10px;">What You Get</h3>
 <ul style="color: var(--text-muted); font-size: 0.95rem; margin-left: 20px;">
 <li>A 7-day marketing test on one post or story</li>
 <li>Specific content and timing suggestions</li>
 <li>Before/after engagement metrics report</li>
 <li>Recommendation on whether to scale up to a monthly package</li>
 </ul>
-<p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 15px;">If you're happy with the results, you can upgrade to a monthly package. No obligation.</p>
+<p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 15px;" data-i18n="testWhatDesc">If you're happy with the results, you can upgrade to a monthly package. No obligation.</p>
 </div>
 </section>
 
 <footer style="border-top: 1px solid var(--border); padding: 40px 20px; text-align: center;">
 <div style="max-width: 1100px; margin: 0 auto;">
-<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;">NexaSocial</div>
-<p style="color: var(--text-muted); margin-bottom: 15px;">Real social media growth for brands and creators.</p>
+<div class="footer-brand" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; display: block;" data-i18n="navLogo">NexaSocial</div>
+<p style="color: var(--text-muted); margin-bottom: 15px;" data-i18n="footerDesc">Real social media growth for brands and creators.</p>
 <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;">Terms of Service</a>
-<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;">FAQ</a>
-<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;">Contact</a>
+<a href="terms.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="footerTerms">Terms of Service</a>
+<a href="faq.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navFaq">FAQ</a>
+<a href="contact.html" style="color: var(--text-muted); margin: 0 10px;" data-i18n="navContact">Contact</a>
 </div>
 </div>
 </footer>
 
+<script src="translations.js"></script>
 <script src="script.js"></script>
 <script src="payment.js"></script>
 </body>
