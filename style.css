@@ -289,6 +289,13 @@ ul { list-style: none; }
   margin-bottom: 12px;
   display: block;
 }
+.coin-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+  display: block;
+  margin: 0 auto 12px;
+}
 .crypto-card h3 {
   font-size: 1.1rem;
   margin-bottom: 12px;
