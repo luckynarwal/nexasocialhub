@@ -99,9 +99,44 @@ async function startPayment(amount, packageName) {
     theme: {
       color: '#6366f1',
     },
-    // Step 3: on success, verify signature with backend
+    // Step 3: on success, verify signature with backend + send order email
     handler: async (response) => {
-      await verifyPayment(response);
+      try {
+        const res = await fetch(`${API_PREFIX}/api/verify-payment`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_signature: response.razorpay_signature,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Payment verification failed');
+
+        // Send order notification email after successful verification
+        try {
+          await fetch(`${API_PREFIX}/api/send-notify`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              txid: response.razorpay_payment_id,
+              contact: '',
+              service: packageName + ' — ₹' + (amount / 100) + ' INR — Order: ' + response.razorpay_order_id,
+            }),
+          });
+        } catch (notifyErr) {
+          console.error('Order notification email failed:', notifyErr.message);
+          // Don't fail the payment flow if email fails
+        }
+
+        showPaymentMessage(
+          'Payment verified! ID: ' + response.razorpay_payment_id + ' — we will activate your service shortly.',
+          'success'
+        );
+      } catch (err) {
+        showPaymentMessage(err.message, 'error');
+      }
     },
     modal: {
       ondismiss: () => {
