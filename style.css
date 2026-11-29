@@ -87,10 +87,13 @@ ul { list-style: none; }
 }
 .lang-switch option { background: var(--surface); color: var(--text); }
 .nav-toggle {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 5px;
   cursor: pointer;
+  padding: 10px;
+  gap: 6px;
+  touch-action: manipulation;
 }
 .nav-toggle span {
   width: 24px;
