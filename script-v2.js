@@ -75,10 +75,11 @@ if (contactForm) {
     const formData = new FormData(contactForm);
 
     try {
-      const response = await fetch(window.location.pathname, {
+      const formObj = Object.fromEntries(formData.entries());
+      const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString()
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formObj)
       });
 
       if (response.ok) {
