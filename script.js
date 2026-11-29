@@ -1,16 +1,13 @@
 // Mobile menu toggle
-let navToggle, navLinks;
-document.addEventListener('DOMContentLoaded', () => {
-  navToggle = document.getElementById('navToggle');
-  navLinks = document.getElementById('navLinks');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
 
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', isOpen);
-    });
-  }
-});
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+}
 
 // Dropdown toggle on click
 document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
