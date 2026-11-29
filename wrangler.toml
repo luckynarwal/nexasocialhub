@@ -1,0 +1,4 @@
+[deploy]
+assets_directory = "."
+functions_directory = "functions"
+
