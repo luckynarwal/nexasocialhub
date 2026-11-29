@@ -5,21 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
-      const isOpen = navLinks.style.display === 'flex';
-      navLinks.style.display = isOpen ? 'none' : 'flex';
-      if (!isOpen) {
-        navLinks.style.flexDirection = 'column';
-        navLinks.style.position = 'absolute';
-        navLinks.style.top = '100%';
-        navLinks.style.left = '0';
-        navLinks.style.right = '0';
-        navLinks.style.background = 'var(--surface)';
-        navLinks.style.borderTop = '1px solid var(--border)';
-        navLinks.style.padding = '24px';
-        navLinks.style.gap = '12px';
-        navLinks.style.zIndex = '1001';
-        navLinks.style.width = '100%';
-      }
+      navLinks.classList.toggle('open');
     });
   }
 });
