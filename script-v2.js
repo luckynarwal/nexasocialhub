@@ -179,7 +179,7 @@ const PAYMENT_BY_CURRENCY = {
   CNY: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (CNY)']
 };
 
-let currentLang = localStorage.getItem('ns_lang') || null;
+currentLang = localStorage.getItem('ns_lang') || null;
 let currentCurrency = localStorage.getItem('ns_currency') || null;
 
 function detectLang() {
