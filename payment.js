@@ -217,7 +217,7 @@ async function startPayment(amount, packageName) {
     order_id: order.order_id,
     name: 'NexaSocial',
     description: packageName + ' — NexaSocial',
-    image: 'https://site-testing-nexa.pages.dev/',
+    image: 'https://nexasocialhub.pages.dev/',
     prefill: {
       name: clientDetails.name,
       email: clientDetails.email,
