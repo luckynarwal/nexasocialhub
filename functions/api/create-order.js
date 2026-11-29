@@ -56,7 +56,7 @@ export async function onRequestPost(context) {
 
       const res = await fetch('https://api.razorpay.com/v1/orders', {
         method: 'POST',
-        headers: { Authorization: auth, 'Content-Type': 'application/json' },
+        headers: { Authorization: auth },
         body: JSON.stringify({
           amount: Math.round(Number(amount)),
           currency,

@@ -66,7 +66,7 @@ export async function onRequestPost(context) {
 
     try {
       const res = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, {
-        headers: { Authorization: `Basic ${auth}` },
+        headers: { Authorization: auth },
       });
       payment = await res.json();
 
