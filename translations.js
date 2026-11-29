@@ -99,10 +99,7 @@ const translations = {
     currencyINR: "INR (₹)",
     currencyRUB: "RUB (₽)",
     currencyAuto: "Auto-detect",
-    testServices: "Test Services",
-    testServicesDesc: "Small trial package to see real growth before committing",
-    testPrice: "Trial Price",
-    testDesc: "We optimize one post/story and track views & followers",
+
     beforeAfter: "Before & After Results",
     uploadScreenshot: "Upload Screenshot",
     privacySettings: "Privacy Settings",
@@ -111,11 +108,11 @@ const translations = {
     visibilityGrowthOnly: "Only show growth results",
     tabServices: "Services",
     tabPackages: "Packages",
-    tabTest: "Test Services",
+
     tabCrypto: "Crypto Payments",
     tabContact: "Contact",
     navHome: "Home",
-    navTest: "Test Service",
+
     navResults: "Results",
     navFaq: "FAQ",
     navTerms: "Terms",
@@ -358,10 +355,7 @@ const translations = {
     currencyINR: "INR (₹)",
     currencyRUB: "RUB (₽)",
     currencyAuto: "Авто",
-    testServices: "Тестовые услуги",
-    testServicesDesc: "Маленький тестовый пакет для проверки роста перед покупкой",
-    testPrice: "Цена теста",
-    testDesc: "Мы оптимизируем один пост/стори и отслеживаем просмотры и подписчиков",
+
     beforeAfter: "До и После",
     uploadScreenshot: "Загрузить скриншот",
     privacySettings: "Настройки приватности",
@@ -370,7 +364,7 @@ const translations = {
     visibilityGrowthOnly: "Показывать только результаты роста",
     tabServices: "Услуги",
     tabPackages: "Тарифы",
-    tabTest: "Тест",
+
     tabCrypto: "Крипто-оплата",
     tabContact: "Контакты"
   },
@@ -474,10 +468,7 @@ const translations = {
     currencyINR: "INR (₹)",
     currencyRUB: "RUB (₽)",
     currencyAuto: "Auto",
-    testServices: "Servicios de prueba",
-    testServicesDesc: "Paquete pequeño para ver crecimiento real antes de contratar",
-    testPrice: "Precio de prueba",
-    testDesc: "Optimizamos una publicación/historia y rastreamos vistas y seguidores",
+
     beforeAfter: "Antes y Después",
     uploadScreenshot: "Subir captura",
     privacySettings: "Configuración de privacidad",
@@ -486,7 +477,7 @@ const translations = {
     visibilityGrowthOnly: "Mostrar solo resultados de crecimiento",
     tabServices: "Servicios",
     tabPackages: "Paquetes",
-    tabTest: "Prueba",
+
     tabCrypto: "Pagos Cripto",
     tabContact: "Contacto"
   },
@@ -590,10 +581,7 @@ const translations = {
     currencyINR: "INR (₹)",
     currencyRUB: "RUB (₽)",
     currencyAuto: "ऑटो",
-    testServices: "परीक्षण सेवाएं",
-    testServicesDesc: "प्रतिबद्धता से पहले वास्तविक वृद्धि देखने के लिए छोटा पैकेज",
-    testPrice: "परीक्षण मूल्य",
-    testDesc: "हम एक पोस्ट/स्टोरी को अनुकूलित करते हैं और दृश्यों और फॉलोअर्स को ट्रैक करते हैं",
+
     beforeAfter: "पहले और बाद के परिणाम",
     uploadScreenshot: "स्क्रीनशॉट अपलोड करें",
     privacySettings: "गोपनीयता सेटिंग्स",
@@ -602,7 +590,7 @@ const translations = {
     visibilityGrowthOnly: "केवल वृद्धि परिणाम दिखाएं",
     tabServices: "सेवाएं",
     tabPackages: "पैकेज",
-    tabTest: "परीक्षण",
+
     tabCrypto: "क्रिप्टो भुगतान",
     tabContact: "संपर्क"
   },
@@ -706,10 +694,7 @@ const translations = {
     currencyINR: "INR (₹)",
     currencyRUB: "RUB (₽)",
     currencyAuto: "تلقائي",
-    testServices: "خدمات تجريبية",
-    testServicesDesc: "حزمة صغيرة لرؤية النمو الحقيقي قبل الالتزام",
-    testPrice: "سعر التجربة",
-    testDesc: "نقوم بتحسين منشور/ستوري واحد وتتبع المشاهدات والمتابعين",
+
     beforeAfter: "قبل وبعد النتائج",
     uploadScreenshot: "رفع لقطة شاشة",
     privacySettings: "إعدادات الخصوصية",
@@ -718,7 +703,7 @@ const translations = {
     visibilityGrowthOnly: "إظهار نتائج النمو فقط",
     tabServices: "الخدمات",
     tabPackages: "الباقات",
-    tabTest: "تجربة",
+
     tabCrypto: "مدفوعات العملات الرقمية",
     tabContact: "اتصل بنا"
   },
@@ -822,10 +807,7 @@ const translations = {
     currencyINR: "INR (₹)",
     currencyRUB: "RUB (₽)",
     currencyAuto: "自动",
-    testServices: "测试服务",
-    testServicesDesc: "小型套餐，承诺前查看真实增长",
-    testPrice: "试用价格",
-    testDesc: "我们优化一篇帖子/动态并跟踪观看次数和粉丝",
+
     beforeAfter: "之前和之后的结果",
     uploadScreenshot: "上传截图",
     privacySettings: "隐私设置",
@@ -834,7 +816,7 @@ const translations = {
     visibilityGrowthOnly: "仅显示增长结果",
     tabServices: "服务",
     tabPackages: "套餐",
-    tabTest: "测试",
+
     tabCrypto: "加密货币支付",
     tabContact: "联系"
   },
@@ -938,10 +920,7 @@ const translations = {
     currencyINR: "INR (₹)",
     currencyRUB: "RUB (₽)",
     currencyAuto: "Auto",
-    testServices: "Services de test",
-    testServicesDesc: "Petit forfait pour voir une vraie croissance avant de s'engager",
-    testPrice: "Prix de l'essai",
-    testDesc: "Nous optimisons une publication/story et suivons les vues et abonnés",
+
     beforeAfter: "Avant et Après Résultats",
     uploadScreenshot: "Télécharger capture",
     privacySettings: "Paramètres de confidentialité",
@@ -950,7 +929,6 @@ const translations = {
     visibilityGrowthOnly: "Afficher uniquement les résultats de croissance",
     tabServices: "Services",
     tabPackages: "Forfaits",
-    tabTest: "Test",
     tabCrypto: "Paiements Crypto",
     tabContact: "Contact"
   },
@@ -1054,10 +1032,7 @@ const translations = {
     currencyINR: "INR (₹)",
     currencyRUB: "RUB (₽)",
     currencyAuto: "Auto",
-    testServices: "Test-Services",
-    testServicesDesc: "Kleines Paket um echtes Wachstum vor der Buchung zu sehen",
-    testPrice: "Test-Preis",
-    testDesc: "Wir optimieren einen Post/Story und tracken Views & Follower",
+
     beforeAfter: "Vorher & Nachher Ergebnisse",
     uploadScreenshot: "Screenshot hochladen",
     privacySettings: "Datenschutz-Einstellungen",
@@ -1066,7 +1041,6 @@ const translations = {
     visibilityGrowthOnly: "Nur Wachstums-Ergebnisse anzeigen",
     tabServices: "Dienste",
     tabPackages: "Pakete",
-    tabTest: "Test",
     tabCrypto: "Krypto-Zahlungen",
     tabContact: "Kontakt"
   }
