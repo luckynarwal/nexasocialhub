@@ -6,24 +6,23 @@ function setMobileMenu(open) {
   if (!navLinks || !navToggle) return;
   if (open) {
     navLinks.classList.add('open');
-    navLinks.style.display = 'flex';
+    navLinks.style.setProperty('display', 'flex', 'important');
     navToggle.setAttribute('aria-expanded', 'true');
   } else {
     navLinks.classList.remove('open');
-    navLinks.style.display = '';
+    navLinks.style.removeProperty('display');
     navToggle.setAttribute('aria-expanded', 'false');
   }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  if (!navToggle || !navLinks) return;
+if (navToggle && navLinks) {
   navToggle.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
     const isOpen = navLinks.classList.contains('open');
     setMobileMenu(!isOpen);
   });
-});
+}
 
 // Dropdown toggle on click
 document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
