@@ -227,22 +227,29 @@ function applyTranslations() {
 }
 
 function injectSwitcher() {
-  if (document.getElementById('ns-switcher')) return;
-  const navLinks = document.getElementById('navLinks');
-  if (!navLinks) return;
+  window.__injectDebug = window.__injectDebug || { called: false, error: null, done: false };
+  window.__injectDebug.called = true;
+  try {
+    if (document.getElementById('ns-switcher')) return;
+    const navLinks = document.getElementById('navLinks');
+    if (!navLinks) return;
 
-  const switcher = document.createElement('div');
-  switcher.id = 'ns-switcher';
-  switcher.style.cssText = 'display:flex; gap:8px; align-items:center; margin-left:16px; padding:8px 12px; border:1px solid var(--border, #ccc); border-radius:10px; background:var(--surface, #fff);';
-  switcher.innerHTML = `
-    <select id="langSwitcher" aria-label="Language" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border, #ccc); background:var(--surface, #fff); color:var(--text, #000); font-size:0.85rem;">
-      ${SUPPORTED_LANGS.map(l => `<option value="${l}" ${l === currentLang ? 'selected' : ''}>${LANG_LABELS[l]}</option>`).join('')}
-    </select>
-    <select id="currencySwitcher" aria-label="Currency" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border, #ccc); background:var(--surface, #fff); color:var(--text, #000); font-size:0.85rem;">
-      ${Object.entries(CURRENCY_LABEL).map(([c, lab]) => `<option value="${c}" ${c === currentCurrency ? 'selected' : ''}>${lab}</option>`).join('')}
-    </select>
-  `;
-  navLinks.parentNode.insertBefore(switcher, navLinks.nextSibling);
+    const switcher = document.createElement('div');
+    switcher.id = 'ns-switcher';
+    switcher.style.cssText = 'display:flex; gap:8px; align-items:center; margin-left:16px; padding:8px 12px; border:1px solid var(--border, #ccc); border-radius:10px; background:var(--surface, #fff);';
+    switcher.innerHTML = `
+      <select id="langSwitcher" aria-label="Language" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border, #ccc); background:var(--surface, #fff); color:var(--text, #000); font-size:0.85rem;">
+        ${SUPPORTED_LANGS.map(l => `<option value="${l}" ${l === currentLang ? 'selected' : ''}>${LANG_LABELS[l]}</option>`).join('')}
+      </select>
+      <select id="currencySwitcher" aria-label="Currency" style="padding:6px 10px; border-radius:6px; border:1px solid var(--border, #ccc); background:var(--surface, #fff); color:var(--text, #000); font-size:0.85rem;">
+        ${Object.entries(CURRENCY_LABEL).map(([c, lab]) => `<option value="${c}" ${c === currentCurrency ? 'selected' : ''}>${lab}</option>`).join('')}
+      </select>
+    `;
+    navLinks.parentNode.insertBefore(switcher, navLinks.nextSibling);
+    window.__injectDebug.done = true;
+  } catch (e) {
+    window.__injectDebug.error = String(e);
+  }
 }
 
 function setupSwitcherEvents() {
@@ -288,5 +295,9 @@ function updatePaymentMethods() {
 
 // Auto-detect currency from IP is not available client-side; currency follows language by default.
 // User can override with the currency switcher.
+
+// Expose globally so inline handlers and console can access them
+window.injectSwitcher = injectSwitcher;
+window.setMobileMenu = setMobileMenu;
 
 initI18n();
