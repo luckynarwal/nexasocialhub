@@ -189,15 +189,15 @@ async function startPayment(amount, packageName) {
     return;
   }
 
-  // Step 1: Create order via backend
+  // Step 1: Create order via backend — pass ISO currency code + subunit amount
   let order;
   try {
     const res = await fetch(`${API_PREFIX}/api/create-order`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        amount,
-        currency: 'INR',
+        amount: getAmountInSubunits(amount / 100, currentCurrency),
+        currency: currentCurrency,
         receipt: `nexa_${Date.now()}`,
       }),
     });
@@ -257,7 +257,7 @@ async function startPayment(amount, packageName) {
             body: JSON.stringify({
               txid: response.razorpay_payment_id,
               contact: clientDetails.name + ' | ' + clientDetails.contact + ' | ' + clientDetails.email,
-              service: packageName + ' — ₹' + (amount / 100) + ' INR — Order: ' + response.razorpay_order_id + '\nRequirements: ' + clientDetails.requirements,
+              service: packageName + ' — ' + (CURRENCY_SYMBOL[currentCurrency] || '$') + ' ' + (amount / 100) + ' ' + currentCurrency + ' — Order: ' + response.razorpay_order_id + '\nRequirements: ' + clientDetails.requirements,
             }),
           });
         } catch (notifyErr) {

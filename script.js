@@ -179,6 +179,57 @@ const PAYMENT_BY_CURRENCY = {
   CNY: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (CNY)']
 };
 
+// ═════════════════════════════════════════════════════════════════════════════════
+// Live exchange rates with buffer (1-3% margin to absorb fluctuations + gateway spreads)
+// Base currency is INR (prices stored as data-price-inr). Buffer = 2% by default.
+// ════════════════════════════════════════════════════════════════════════════════
+const EXCHANGE_BUFFER = 1.02; // 2% buffer (within 1-3% range)
+const RATE_CACHE = { rates: null, timestamp: 0, ttl: 300000 }; // 5 min cache
+
+async function fetchExchangeRates(base = 'INR') {
+  const now = Date.now();
+  if (RATE_CACHE.rates && now - RATE_CACHE.timestamp < RATE_CACHE.ttl) {
+    return RATE_CACHE.rates;
+  }
+  try {
+    const res = await fetch(`https://api.exchangerate.host/latest?base=${base}&symbols=USD,EUR,INR,RUB,CNY`);
+    const data = await res.json();
+    if (data.success && data.rates) {
+      RATE_CACHE.rates = data.rates;
+      RATE_CACHE.timestamp = now;
+      return data.rates;
+    }
+  } catch (e) {
+    console.warn('Exchange rate fetch failed:', e.message);
+  }
+  return RATE_CACHE.rates || null;
+}
+
+function getConversionRate(from, to) {
+  if (from === to) return 1;
+  const rates = RATE_CACHE.rates;
+  if (!rates) return null;
+  if (from === 'INR') return rates[to] || null;
+  if (to === 'INR') return 1 / (rates[from] || null);
+  const rateFrom = rates[from];
+  const rateTo = rates[to];
+  if (!rateFrom || !rateTo) return null;
+  return rateTo / rateFrom;
+}
+
+function convertPrice(inrAmount, targetCurrency) {
+  if (targetCurrency === 'INR') return inrAmount;
+  const rate = getConversionRate('INR', targetCurrency);
+  if (!rate) return inrAmount;
+  return inrAmount * rate * EXCHANGE_BUFFER;
+}
+
+function getAmountInSubunits(inrAmount, currency) {
+  if (currency === 'INR') return inrAmount * 100; // INR -> paise
+  const converted = convertPrice(inrAmount, currency); // currency units
+  return Math.round(converted * 100); // currency subunits (cents, etc.)
+}
+
 currentLang = localStorage.getItem('ns_lang') || null;
 let currentCurrency = localStorage.getItem('ns_currency') || null;
 
@@ -252,6 +303,13 @@ function injectSwitcher() {
   }
 }
 
+function syncCurrencySwitchers() {
+  const headerSel = document.getElementById('currencySwitcher');
+  const footerSel = document.getElementById('footerCurrencySwitcher');
+  if (headerSel) headerSel.value = currentCurrency;
+  if (footerSel) footerSel.value = currentCurrency;
+}
+
 function setupSwitcherEvents() {
   const langSel = document.getElementById('langSwitcher');
   const currSel = document.getElementById('currencySwitcher');
@@ -272,15 +330,41 @@ function setupSwitcherEvents() {
     localStorage.setItem('ns_currency', currentCurrency);
     updateCurrencyPrices();
     updatePaymentMethods();
+    syncCurrencySwitchers();
   });
+
+  // Footer currency switcher
+  const footerSel = document.getElementById('footerCurrencySwitcher');
+  if (footerSel) {
+    footerSel.value = currentCurrency;
+    footerSel.addEventListener('change', (e) => {
+      currentCurrency = e.target.value;
+      localStorage.setItem('ns_currency', currentCurrency);
+      updateCurrencyPrices();
+      updatePaymentMethods();
+      syncCurrencySwitchers();
+    });
+  }
 }
 
 function updateCurrencyPrices() {
   const sym = CURRENCY_SYMBOL[currentCurrency] || '$';
-  document.querySelectorAll('[data-price-inr]').forEach(el => {
-    const inr = parseInt(el.getAttribute('data-price-inr'), 10);
-    if (!isNaN(inr)) el.textContent = sym + inr.toLocaleString() + (el.getAttribute('data-price-suffix') || '');
-  });
+  const isInr = currentCurrency === 'INR';
+  if (!isInr) {
+    fetchExchangeRates('INR').then(() => {
+      document.querySelectorAll('[data-price-inr]').forEach(el => {
+        const inr = parseInt(el.getAttribute('data-price-inr'), 10);
+        if (isNaN(inr)) return;
+        const converted = convertPrice(inr, currentCurrency);
+        el.textContent = sym + converted.toFixed(2) + (el.getAttribute('data-price-suffix') || '');
+      });
+    });
+  } else {
+    document.querySelectorAll('[data-price-inr]').forEach(el => {
+      const inr = parseInt(el.getAttribute('data-price-inr'), 10);
+      if (!isNaN(inr)) el.textContent = sym + inr.toLocaleString() + (el.getAttribute('data-price-suffix') || '');
+    });
+  }
   document.querySelectorAll('[data-i18n="priceNote"]').forEach(el => {
     el.innerHTML = t('priceNote');
   });
