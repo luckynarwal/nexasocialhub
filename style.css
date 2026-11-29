@@ -431,10 +431,18 @@ footer {
 
 /* Responsive */
 @media (max-width: 768px) {
+  .nav-logo .logo-img { width: 40px; height: 40px; }
+  .nav-logo .logo-text { font-size: 1.3rem; }
   .nav-links { display: none; }
-  .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 20px; gap: 0; }
-  .nav-toggle { display: flex; }
+  .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); padding: 24px; gap: 12px; }
+  .nav-links.active a { padding: 12px 0; font-size: 1.1rem; border-bottom: 1px solid var(--border); width: 100%; text-align: center; }
+  .nav-toggle { display: flex; padding: 10px; gap: 6px; }
+  .nav-toggle span { width: 28px; height: 3px; }
+  .hero { padding: 100px 20px 60px; }
   .hero h1 { font-size: 2.2rem; }
+  .hero p { font-size: 1.1rem; }
+  .hero-buttons { flex-direction: column; align-items: center; gap: 12px; }
+  .hero-buttons .btn { width: 100%; max-width: 280px; text-align: center; padding: 14px 24px; font-size: 1.05rem; }
   .price-card { padding: 30px 20px; }
   .contact-form { padding: 25px 20px; }
   .crypto-grid { grid-template-columns: 1fr; }
