@@ -169,8 +169,8 @@ const LANG_LABELS = {
 };
 const LANG_DIR = { ar: 'rtl' };
 const CURRENCY_BY_LANG = { en: 'USD', ru: 'RUB', es: 'EUR', hi: 'INR', ar: 'USD', zh: 'CNY', fr: 'EUR', de: 'EUR' };
-const CURRENCY_SYMBOL = { USD: '$', EUR: '€', INR: '₹', RUB: '₽', CNY: '¥' };
-const CURRENCY_LABEL = { USD: 'USD ($)', EUR: 'EUR (€)', INR: 'INR (₹)', RUB: 'RUB (₽)', CNY: 'CNY (¥)' };
+const CURRENCY_SYMBOL = { USD: '$', EUR: '€', INR: '₹', RUB: '₽', CNY: '¥', PHP: '₱' };
+const CURRENCY_LABEL = { USD: 'USD ($)', EUR: 'EUR (€)', INR: 'INR (₹)', RUB: 'RUB (₽)', CNY: 'CNY (¥)', PHP: 'PHP (₱)' };
 const PAYMENT_BY_CURRENCY = {
   INR: ['Razorpay (UPI, Cards, Net Banking)', 'Cryptocurrency (BTC, ETH, USDT, BNB)'],
   RUB: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (RUB)'],
@@ -192,7 +192,8 @@ async function fetchExchangeRates(base = 'INR') {
     return RATE_CACHE.rates;
   }
   try {
-    const res = await fetch(`https://api.exchangerate.host/latest?base=${base}&symbols=USD,EUR,INR,RUB,CNY`);
+    const symbols = Object.keys(CURRENCY_SYMBOL).filter(c => c !== base).join(',') || base;
+    const res = await fetch(`https://api.exchangerate.host/latest?base=${base}&symbols=${symbols}`);
     const data = await res.json();
     if (data.success && data.rates) {
       RATE_CACHE.rates = data.rates;

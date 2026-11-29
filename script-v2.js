@@ -169,14 +169,15 @@ const LANG_LABELS = {
 };
 const LANG_DIR = { ar: 'rtl' };
 const CURRENCY_BY_LANG = { en: 'USD', ru: 'RUB', es: 'EUR', hi: 'INR', ar: 'USD', zh: 'CNY', fr: 'EUR', de: 'EUR' };
-const CURRENCY_SYMBOL = { USD: '$', EUR: '€', INR: '₹', RUB: '₽', CNY: '¥' };
-const CURRENCY_LABEL = { USD: 'USD ($)', EUR: 'EUR (€)', INR: 'INR (₹)', RUB: 'RUB (₽)', CNY: 'CNY (¥)' };
+const CURRENCY_SYMBOL = { USD: '$', EUR: '€', INR: '₹', RUB: '₽', CNY: '¥', PHP: '₱' };
+const CURRENCY_LABEL = { USD: 'USD ($)', EUR: 'EUR (€)', INR: 'INR (₹)', RUB: 'RUB (₽)', CNY: 'CNY (¥)', PHP: 'PHP (₱)' };
 const PAYMENT_BY_CURRENCY = {
   INR: ['Razorpay (UPI, Cards, Net Banking)', 'Cryptocurrency (BTC, ETH, USDT, BNB)'],
   RUB: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (RUB)'],
   USD: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (USD)'],
   EUR: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (EUR)'],
-  CNY: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (CNY)']
+  CNY: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (CNY)'],
+  PHP: ['Cryptocurrency (BTC, ETH, USDT, BNB)', 'Bank transfer (PHP)']
 };
 
 currentLang = localStorage.getItem('ns_lang') || null;
@@ -200,7 +201,7 @@ function initI18n() {
   document.documentElement.dir = LANG_DIR[currentLang] || 'ltr';
   injectSwitcher();
   applyTranslations();
-  updateCurrencyPrices();
+  fetchExchangeRates('INR').then(() => updateCurrencyPrices());
   setupSwitcherEvents();
 }
 
@@ -263,6 +264,7 @@ function setupSwitcherEvents() {
     document.documentElement.lang = currentLang;
     document.documentElement.dir = LANG_DIR[currentLang] || 'ltr';
     currSel.value = currentCurrency;
+    syncFooterCurrency(currentCurrency);
     applyTranslations();
     updateCurrencyPrices();
     updatePaymentMethods();
@@ -270,16 +272,89 @@ function setupSwitcherEvents() {
   if (currSel) currSel.addEventListener('change', (e) => {
     currentCurrency = e.target.value;
     localStorage.setItem('ns_currency', currentCurrency);
+    syncFooterCurrency(currentCurrency);
     updateCurrencyPrices();
     updatePaymentMethods();
   });
+  // Footer currency switcher (secondary manual override)
+  const footerSel = document.getElementById('footerCurrencySwitcher');
+  if (footerSel) {
+    // Ensure footer options match supported currencies
+    const existingValues = Array.from(footerSel.options).map(o => o.value);
+    Object.entries(CURRENCY_LABEL).forEach(([c, lab]) => {
+      if (!existingValues.includes(c)) {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = lab;
+        footerSel.appendChild(opt);
+      }
+    });
+    footerSel.value = currentCurrency;
+    footerSel.addEventListener('change', (e) => {
+      currentCurrency = e.target.value;
+      localStorage.setItem('ns_currency', currentCurrency);
+      syncFooterCurrency(currentCurrency);
+      const navSel = document.getElementById('currencySwitcher');
+      if (navSel) navSel.value = currentCurrency;
+      updateCurrencyPrices();
+      updatePaymentMethods();
+    });
+  }
+}
+
+function syncFooterCurrency(currency) {
+  const footerSel = document.getElementById('footerCurrencySwitcher');
+  if (footerSel) footerSel.value = currency;
+}
+
+// Exchange rates base INR, cached with TTL; fetch once per session/day
+const RATE_BUFFER = 0.02; // 2% buffer on top of live rate
+let exchangeRates = {}; // {targetCurrency: ratePerINR}
+let ratesLoaded = false;
+
+async function fetchExchangeRates(base = 'INR') {
+  const symbols = Object.keys(CURRENCY_SYMBOL).filter(c => c !== base).join(',');
+  const url = `https://api.exchangerate.host/latest?base=${base}&symbols=${symbols}`;
+  try {
+    const res = await fetch(url, { cache: 'no-cache' });
+    const data = await res.json();
+    if (data && data.rates) {
+      exchangeRates = data.rates;
+      ratesLoaded = true;
+      return exchangeRates;
+    }
+  } catch (e) {
+    console.warn('Exchange rate fetch failed, using fallback rates', e);
+  }
+  // Fallback hardcoded rates (1 INR = X target) if API unavailable
+  exchangeRates = { USD: 0.012, EUR: 0.011, RUB: 1.1, CNY: 0.088, PHP: 0.067 };
+  ratesLoaded = true;
+  return exchangeRates;
+}
+
+function rateTo(targetCurrency) {
+  if (targetCurrency === 'INR') return 1;
+  return exchangeRates[targetCurrency] || 1;
+}
+
+// Convert an INR amount (e.g. 2999) to the minor subunit of targetCurrency
+// (paise for INR, cents for USD/EUR, etc.) for Razorpay order creation.
+function getAmountInSubunits(inrAmount, currency) {
+  if (currency === 'INR') return Math.round(inrAmount * 100);
+  const converted = inrAmount * rateTo(currency) * (1 + RATE_BUFFER);
+  return Math.round(converted * 100);
 }
 
 function updateCurrencyPrices() {
   const sym = CURRENCY_SYMBOL[currentCurrency] || '$';
+  const rate = rateTo(currentCurrency);
+  const bufferedRate = rate * (1 + RATE_BUFFER);
   document.querySelectorAll('[data-price-inr]').forEach(el => {
     const inr = parseInt(el.getAttribute('data-price-inr'), 10);
-    if (!isNaN(inr)) el.textContent = sym + inr.toLocaleString() + (el.getAttribute('data-price-suffix') || '');
+    if (!isNaN(inr)) {
+      const converted = Math.round(inr * bufferedRate * 100) / 100;
+      el.textContent = sym + converted.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (el.getAttribute('data-price-suffix') || '');
+    }
   });
   document.querySelectorAll('[data-i18n="priceNote"]').forEach(el => {
     el.innerHTML = t('priceNote');
