@@ -2,12 +2,28 @@
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
-if (navToggle && navLinks) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
+function setMobileMenu(open) {
+  if (!navLinks || !navToggle) return;
+  if (open) {
+    navLinks.classList.add('open');
+    navLinks.style.display = 'flex';
+    navToggle.setAttribute('aria-expanded', 'true');
+  } else {
+    navLinks.classList.remove('open');
+    navLinks.style.display = '';
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (!navToggle || !navLinks) return;
+  navToggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen = navLinks.classList.contains('open');
+    setMobileMenu(!isOpen);
+  });
+});
 
 // Dropdown toggle on click
 document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
@@ -32,16 +48,14 @@ document.addEventListener('click', (e) => {
   // Close mobile menu when clicking outside the nav
   if (navLinks && navLinks.classList.contains('open') &&
       !e.target.closest('.nav-container')) {
-    navLinks.classList.remove('open');
-    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    setMobileMenu(false);
   }
 });
 
 // Close mobile menu when clicking a link
 document.querySelectorAll('.nav-links a').forEach(link => {
   link.addEventListener('click', () => {
-    if (navLinks) navLinks.classList.remove('open');
-    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+    setMobileMenu(false);
     document.querySelectorAll('.dropdown-menu').forEach(m => m.style.display = 'none');
   });
 });
