@@ -165,6 +165,7 @@
 
 <script src="translations.js?v=2"></script>
 <script>
+  window.onerror=function(m,u,l,c){window.__jsErr={m:m,u:u,l:l,c:c};console.error('JS ERR',m,u,l,c);return false;};
   (function(){
     var s=document.createElement('script');s.src='script-v2.js?t='+Date.now();
     s.onload=function(){console.log('sv2 loaded OK');window.__sv2Loaded=true;};
