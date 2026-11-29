@@ -103,5 +103,58 @@
 
 <script src="translations.js?v=2"></script>
 <script src="script.js?v=2"></script>
+
+<script>
+// Mobile menu toggle — inline handler (works independently of script.js)
+(function() {
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  if (!navToggle || !navLinks) return;
+
+  function setMobileMenu(open) {
+    if (open) {
+      navLinks.classList.add('open');
+      navLinks.style.setProperty('display', 'flex', 'important');
+      navToggle.setAttribute('aria-expanded', 'true');
+    } else {
+      navLinks.classList.remove('open');
+      navLinks.style.removeProperty('display');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  // Replace element to drop any stale listeners from script.js
+  var newToggle = navToggle.cloneNode(true);
+  navToggle.parentNode.replaceChild(newToggle, navToggle);
+
+  newToggle.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    var isOpen = navLinks.classList.contains('open');
+    setMobileMenu(!isOpen);
+  });
+
+  // Close on link click
+  var links = navLinks.querySelectorAll('a');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function() {
+      navLinks.classList.remove('open');
+      navLinks.style.removeProperty('display');
+      newToggle.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  // Click outside to close
+  document.addEventListener('click', function(e) {
+    if (navLinks.classList.contains('open') &&
+        !e.target.closest('.nav-container') &&
+        !e.target.closest('#navToggle')) {
+      navLinks.classList.remove('open');
+      navLinks.style.removeProperty('display');
+      newToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
 </body>
 </html>
